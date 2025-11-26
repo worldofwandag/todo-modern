@@ -1,6 +1,6 @@
 'use client'
 
-import React, { ChangeEvent, KeyboardEvent, useState } from 'react';
+import { ChangeEvent, KeyboardEvent, useState } from "react";
 
 interface Todo {
   id: number;
@@ -10,20 +10,20 @@ interface Todo {
 export default function TodoApp(){
 
   const [todos, setTodos] = useState<Todo[]>([]);
+  const [inputValue, setInputValue] = useState('');
   const [counter, setCounter] = useState(0);
-  const [inputValue, setInputValue] = useState('')
 
-  function handleInputChange(e: ChangeEvent<HTMLInputElement>) {
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     setInputValue(e.target.value)
   }
 
-  function handleEnterKeyUp(e: KeyboardEvent<HTMLInputElement>) {
-    if(e.key === 'Enter'){
-      addTodo();
+  const handleEnterKeyUp = (e: KeyboardEvent<HTMLInputElement>) => {
+    if(e.key === 'Enter') {
+      addTodo()
     }
   }
 
-  function addTodo(){
+  const addTodo = () => {
     if(!inputValue.trim()) {
       return
     }
@@ -34,20 +34,21 @@ export default function TodoApp(){
     }
 
     setTodos([...todos, newTodo]);
-    setCounter(counter+1);
+    setCounter(counter + 1);
     setInputValue('')
   }
 
-  function deleteTodo(id: number) {
+  const deleteTodo = (id: number) => {
     setTodos(todos.filter((todo) => todo.id !== id))
   }
 
+
   return (
     <div className='min-h-screen bg-gray-50'>
-      <div className='m-6 p-6 flex flex-col items-center bg-white border-2 border-gray-200 rounded-lg max-w-[50%] mx-auto '>
+      <div className='m-6 p-6 flex flex-col items-center bg-white shadow-lg rounded-lg max-w-[50%] mx-auto '>
         <div className='w-full max-w-md'>
           <h1 className='text-2xl font-bold text-center mb-4 text-gray-800'>
-            Todo List REACT
+            Todo List REACTS
           </h1>
 
           <div className='flex gap-2'>
@@ -74,12 +75,13 @@ export default function TodoApp(){
               className='relative flex items-center h-10 px-2 bg-white border-2 border-gray-200 rounded' >
                 <span className='flex-1 text-gray-900'>{todo.task}</span>
                 <button 
-                onClick={() => deleteTodo(todo.id) }
+                onClick={() => deleteTodo(todo.id)}
                 className='absolute right-0 w-8 h-full font-bold text-gray-600 cursor-pointer hover:text-red-600 hover:bg-red-50 transition-colors'
                 aria-label='Delete Todo' >
                   X
                 </button>
               </li>
+
             ))}
             {todos.length === 0 && (
               <li className='text-center text-gray py-4'>
